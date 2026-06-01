@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Sistema Industrial Têxtil
+    </title>
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏭 INDÚSTRIA TÊXTIL
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">
+                Dashboard
+            </a>
+
+            <a href="#">
+                Máquinas
+            </a>
+
+            <a href="#">
+                Turnos
+            </a>
+
+            <a href="#">
+                Relatórios
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero">
+
+        <h1>
+            Monitoramento Industrial Inteligente
+        </h1>
+
+        <p>
+            Controle produtivo em tempo real da indústria têxtil
+        </p>
+
+        <button class="hero-button">
+            📊 Gerar Relatório
+        </button>
+
+    </section>
+
+    <!-- =========================================
+         INDICADORES
+    ========================================== -->
+
+    <section class="section">
+
+        <h2>
+            📌 Indicadores Gerais
+        </h2>
+
+        <div class="big-indicators">
+
+            <!-- TOTAL -->
+            <div class="indicator blue">
+
+                <span class="emoji">
+                    🏭
+                </span>
+
+                <h3>
+                    Total Produzido
+                </h3>
+
+                <p>
+                    {{ indicadores.total }}
+                </p>
+
+            </div>
+
+            <!-- MELHOR MÁQUINA -->
+            <div class="indicator green">
+
+                <span class="emoji">
+                    ⚙️
+                </span>
+
+                <h3>
+                    Melhor Máquina
+                </h3>
+
+                <p>
+                    {{ indicadores.melhor_maquina }}
+                </p>
+
+            </div>
+
+            <!-- MELHOR TURNO -->
+            <div class="indicator purple">
+
+                <span class="emoji">
+                    🌙
+                </span>
+
+                <h3>
+                    Melhor Turno
+                </h3>
+
+                <p>
+                    {{ indicadores.melhor_turno }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+         RANKING
+    ========================================== -->
+
+    <section class="section">
+
+        <h2>
+            📈 Ranking de Produção
+        </h2>
+
+        <div class="ranking-chart">
+
+            {% for maquina, valor in indicadores.ranking.items() %}
+
+            <div class="bar-container">
+
+                <!-- INFORMAÇÕES -->
+                <div class="bar-info">
+
+                    <span>
+                        {{ maquina }}
+                    </span>
+
+                    <span>
+                        {{ valor }} peças
+                    </span>
+
+                </div>
+
+                <!-- BARRA -->
+                <div class="bar">
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+         TURNOS
+    ========================================== -->
+
+    <section class="section">
+
+        <h2>
+            🕒 Produção por Turno
+        </h2>
+
+        <div class="turnos">
+
+            <div class="turno-card">
+                ☀️ Manhã
+            </div>
+
+            <div class="turno-card">
+                🌇 Tarde
+            </div>
+
+            <div class="turno-card">
+                🌙 Noite
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+         TABELA
+    ========================================== -->
+
+    <section class="section">
+
+        <h2>
+            📋 Relatório Industrial
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Máquina
+                    </th>
+
+                    <th>
+                        Produção
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for maquina, valor in indicadores.ranking.items() %}
+
+                <tr>
+
+                    <td>
+                        {{ maquina }}
+                    </td>
+
+                    <td>
+                        {{ valor }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        SENAI JAÚ/SP • Sistema Industrial Têxtil • 2026
+
+    </footer>
+
+</body>
+
+</html>
